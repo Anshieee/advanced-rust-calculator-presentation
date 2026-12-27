@@ -1,0 +1,528 @@
+/* ==========================================================================
+ * SC-991 calculator device. Always dir="ltr": maths must never be mirrored.
+ * ========================================================================== */
+.device {
+  --kh: 38px;
+  width: 100%;
+  max-width: 480px;
+  margin-inline: auto;
+  direction: ltr;
+  text-align: left;
+  background: var(--dev-body);
+  color: var(--dev-text);
+  border: 3px solid var(--dev-edge);
+  border-radius: 20px 20px 30px 30px;
+  padding: 14px 14px 20px;
+  box-shadow: var(--shadow-lg);
+  font-family: var(--mono);
+  transition: background-color 0.25s ease;
+  outline-offset: 5px;
+}
+.device:focus-visible {
+  outline: 3px solid var(--focus);
+}
+.dev-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+  padding-inline: 2px;
+}
+.dev-name {
+  font: 700 0.9rem/1 var(--mono);
+  letter-spacing: 0.12em;
+}
+.dev-name small {
+  font-weight: 500;
+  opacity: 0.8;
+  letter-spacing: 0.06em;
+  margin-inline-start: 8px;
+}
+.solar {
+  width: 92px;
+  height: 22px;
+  border: 2px solid var(--k-edge);
+  border-radius: 3px;
+  background: repeating-linear-gradient(90deg, #1f1e1a 0 22px, #55523f 22px 24px);
+  opacity: 0.95;
+}
+
+/* ---------------------------------- LCD ---------------------------------- */
+.lcd {
+  position: relative;
+  height: 174px;
+  padding: 6px 12px 8px;
+  background-color: var(--lcd-bg);
+  background-image: linear-gradient(var(--lcd-dim) 1px, transparent 1px), linear-gradient(90deg, var(--lcd-dim) 1px, transparent 1px);
+  background-size: 3px 3px;
+  background-blend-mode: soft-light;
+  color: var(--lcd-ink);
+  border: 3px solid var(--k-edge);
+  border-radius: 8px;
+  box-shadow: inset 0 4px 10px rgba(0, 0, 0, 0.3);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+.lcd-status {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  height: 18px;
+  flex: none;
+  font: 700 0.6rem/1 var(--mono);
+  letter-spacing: 0.02em;
+  border-bottom: 1px solid var(--lcd-line);
+  padding-bottom: 3px;
+  white-space: nowrap;
+  overflow: hidden;
+}
+.lcd-status span {
+  opacity: 0.17;
+  transition: opacity 0.1s;
+}
+.lcd-status span.on {
+  opacity: 1;
+}
+.lcd-status .sp {
+  flex: 1;
+  opacity: 1;
+}
+.lcd-status .opt {
+  display: none;
+}
+.lcd-status .opt.on {
+  display: inline;
+}
+.lcd-status .ud {
+  letter-spacing: -0.1em;
+}
+.lcd-body {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  padding-top: 4px;
+}
+.l1 {
+  height: 52px;
+  flex: none;
+  display: flex;
+  align-items: center;
+  font-size: 1.22rem;
+  white-space: pre;
+  overflow: hidden;
+  position: relative;
+}
+.l1-inner {
+  display: inline-block;
+  min-width: 100%;
+}
+.l1.empty .l1-inner::before {
+  content: '';
+}
+.caret {
+  display: inline-block;
+  width: 2px;
+  height: 1.25em;
+  margin-inline: 1px;
+  vertical-align: text-bottom;
+  background: currentColor;
+  animation: blink 1.05s steps(1) infinite;
+}
+.caret.ovr {
+  width: 0.62em;
+  opacity: 0.55;
+}
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+.l2 {
+  flex: 1;
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-end;
+  font-size: 2rem;
+  font-weight: 700;
+  line-height: 1;
+  padding-bottom: 4px;
+  white-space: nowrap;
+  overflow: hidden;
+  letter-spacing: -0.02em;
+}
+.l2.long {
+  font-size: 1.35rem;
+}
+.l2.xlong {
+  font-size: 1.02rem;
+}
+.l2.idle {
+  opacity: 0.4;
+}
+.l2.error {
+  color: var(--lcd-err);
+  font-size: 1.5rem;
+  letter-spacing: 0;
+}
+.l2 sup {
+  font-size: 0.55em;
+  vertical-align: top;
+  position: relative;
+  top: -0.2em;
+  margin-inline-start: 1px;
+}
+.frac {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  vertical-align: middle;
+  font-size: 0.62em;
+  line-height: 1.12;
+  margin-inline: 0.2em;
+  letter-spacing: 0;
+}
+.frac > span {
+  display: block;
+  padding-inline: 0.15em;
+}
+.frac > span:first-child {
+  border-bottom: 0.1em solid currentColor;
+}
+.mixed {
+  display: inline-flex;
+  align-items: center;
+}
+
+/* menu view */
+.m-title {
+  font-size: 0.7rem;
+  opacity: 0.8;
+  height: 18px;
+  display: flex;
+  justify-content: space-between;
+}
+.m-grid {
+  display: grid;
+  grid-template-columns: repeat(var(--cols, 2), minmax(0, 1fr));
+  gap: 3px 10px;
+  font-size: 0.98rem;
+  align-content: start;
+}
+.m-item {
+  padding: 2px 6px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  border-radius: 2px;
+  line-height: 1.35;
+}
+.m-item.on {
+  background: var(--lcd-ink);
+  color: var(--lcd-bg);
+}
+.m-item b {
+  margin-inline-end: 6px;
+  font-weight: 700;
+}
+
+/* grid view (sheet / list) */
+.g {
+  display: flex;
+  flex-direction: column;
+  font-size: 0.9rem;
+  min-height: 0;
+}
+.g-top {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  height: 17px;
+  font-size: 0.68rem;
+  opacity: 0.85;
+  white-space: nowrap;
+  overflow: hidden;
+}
+.g-msg {
+  font-weight: 700;
+  color: var(--lcd-err);
+  opacity: 1;
+}
+.g-edit {
+  display: flex;
+  align-items: center;
+  height: 26px;
+  border-bottom: 1px solid var(--lcd-line);
+  font-size: 1.02rem;
+  white-space: pre;
+  overflow: hidden;
+}
+.g-edit .lbl {
+  margin-inline-end: 4px;
+  opacity: 0.75;
+}
+.g-edit .sel {
+  background: var(--lcd-ink);
+  color: var(--lcd-bg);
+  padding-inline: 3px;
+}
+.g-row {
+  display: grid;
+  grid-template-columns: 2em repeat(var(--nc, 1), minmax(0, 1fr));
+  align-items: center;
+  height: 21px;
+}
+.g-row.nohead {
+  grid-template-columns: repeat(var(--nc, 1), minmax(0, 1fr));
+}
+.g-row.list .g-c:first-child {
+  text-align: left;
+}
+.g-row.list.two .g-c:last-child {
+  text-align: right;
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+.g-h {
+  font-size: 0.7rem;
+  opacity: 0.65;
+  text-align: left;
+  white-space: nowrap;
+  overflow: hidden;
+}
+.g-c {
+  text-align: right;
+  padding-inline: 5px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  min-height: 1.3em;
+}
+.g-c.on {
+  background: var(--lcd-ink);
+  color: var(--lcd-bg);
+}
+.g-head .g-c {
+  text-align: center;
+  font-size: 0.72rem;
+  opacity: 0.75;
+  font-weight: 700;
+  border-bottom: 1px solid var(--lcd-line);
+}
+.g-row .frac {
+  font-size: 0.7em;
+}
+.lcd-off {
+  flex: 1;
+  display: grid;
+  place-items: center;
+  font-size: 0.8rem;
+  opacity: 0.25;
+}
+
+/* --------------------------------- keys ---------------------------------- */
+.keys {
+  display: grid;
+  gap: 5px 6px;
+  margin-top: 12px;
+}
+.keys--top {
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+}
+.keys--main {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 7px 8px;
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 2px solid rgba(255, 255, 255, 0.08);
+}
+.keycell {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.legend {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 2px;
+  height: 14px;
+  padding-inline: 2px;
+  font: 700 0.6rem/1 var(--mono);
+  white-space: nowrap;
+  overflow: hidden;
+}
+.lg-shift {
+  color: var(--lg-shift);
+  border-radius: 2px;
+  padding-inline: 1px;
+}
+.lg-alpha {
+  color: var(--lg-alpha);
+  border-radius: 2px;
+  padding-inline: 1px;
+  margin-inline-start: auto;
+}
+.device.is-shift .lg-shift {
+  background: var(--lg-shift);
+  color: #1d1b16;
+}
+.device.is-alpha .lg-alpha {
+  background: var(--lg-alpha);
+  color: #1d1b16;
+}
+.device.is-hyp .keycell[data-id='hyp'] .legend::after {
+  content: '●';
+}
+
+.key {
+  position: relative;
+  height: var(--kh);
+  display: grid;
+  place-items: center;
+  padding: 0;
+  font: 700 0.82rem/1 var(--mono);
+  letter-spacing: -0.02em;
+  color: var(--k-fn-ink);
+  background: var(--k-fn-bg);
+  border: 2px solid var(--k-edge);
+  border-radius: 7px;
+  box-shadow: 0 4px 0 var(--k-edge);
+  cursor: pointer;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+  transition: transform 0.05s ease, box-shadow 0.05s ease, filter 0.15s ease;
+}
+.key:hover {
+  filter: brightness(1.1);
+}
+.key:active,
+.key.pressed {
+  transform: translateY(4px);
+  box-shadow: 0 0 0 var(--k-edge);
+}
+.key:focus-visible {
+  outline: 3px solid var(--hl);
+  outline-offset: 2px;
+  z-index: 2;
+}
+.key-num {
+  background: var(--k-num-bg);
+  color: var(--k-num-ink);
+  font-size: 1.12rem;
+  height: 42px;
+}
+.key-op {
+  background: var(--k-op-bg);
+  color: var(--k-op-ink);
+  font-size: 1.15rem;
+  height: 42px;
+}
+.key-nav {
+  background: var(--k-nav-bg);
+  color: var(--k-nav-ink);
+  font-size: 0.78rem;
+}
+.key-shift {
+  background: var(--k-shift-bg);
+  color: var(--k-shift-ink);
+}
+.key-alpha {
+  background: var(--k-alpha-bg);
+  color: var(--k-alpha-ink);
+}
+.key-del,
+.key-ac {
+  background: var(--k-del-bg);
+  color: var(--k-del-ink);
+  height: 42px;
+}
+.key-eq {
+  background: var(--k-eq-bg);
+  color: var(--k-eq-ink);
+  font-size: 1.4rem;
+  height: 42px;
+}
+.key[aria-pressed='true'] {
+  outline: 3px solid #fff;
+  outline-offset: 1px;
+}
+.keys--main .legend {
+  height: 13px;
+}
+
+.dev-status {
+  direction: inherit;
+  margin: 18px 0 0;
+  text-align: center;
+  font-size: 0.88rem;
+  color: var(--ink-soft);
+  min-height: 1.6em;
+}
+.device-col .dev-status {
+  font-family: var(--sans);
+}
+
+@media (max-width: 480px) {
+  .device {
+    --kh: 36px;
+    padding: 11px 10px 16px;
+    border-radius: 16px 16px 24px 24px;
+  }
+  .keys--top {
+    gap: 4px 4px;
+  }
+  .keys--main {
+    gap: 6px 6px;
+  }
+  .key {
+    font-size: 0.7rem;
+    border-radius: 6px;
+  }
+  .key-num {
+    font-size: 1.05rem;
+    height: 40px;
+  }
+  .key-op,
+  .key-del,
+  .key-ac,
+  .key-eq {
+    height: 40px;
+  }
+  .legend {
+    font-size: 0.54rem;
+  }
+  .lcd {
+    height: 166px;
+    padding-inline: 9px;
+  }
+  .lcd-status {
+    gap: 5px;
+    font-size: 0.56rem;
+  }
+  .l1 {
+    font-size: 1.08rem;
+  }
+  .l2 {
+    font-size: 1.7rem;
+  }
+  .l2.long {
+    font-size: 1.2rem;
+  }
+  .l2.xlong {
+    font-size: 0.9rem;
+  }
+  .solar {
+    width: 70px;
+  }
+}
+@media (max-width: 350px) {
+  .key {
+    font-size: 0.62rem;
+  }
+  .legend {
+    font-size: 0.5rem;
+  }
+}

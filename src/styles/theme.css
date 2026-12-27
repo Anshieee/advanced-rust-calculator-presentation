@@ -1,0 +1,142 @@
+/* ==========================================================================
+ * Theme variables — the ONLY place colours are defined.
+ * Light = warm paper + ink.  Dark = calm charcoal (no pure black, no neon).
+ * The active theme is set on <html data-theme="light|dark"> and stored in
+ * localStorage under "rustcalc.theme".
+ * ========================================================================== */
+:root,
+:root[data-theme='light'] {
+  color-scheme: light;
+
+  /* surfaces */
+  --paper: #f4efe0;
+  --paper-2: #fbf8ee;
+  --paper-3: #e9e2cb;
+  --dot: #cdc4a8;
+
+  /* ink */
+  --ink: #1d1b16;
+  --ink-soft: #4b473b;
+  --ink-faint: #6d6858;
+  --line: #1d1b16;
+  --line-soft: #b9b095;
+
+  /* highlighter (primary CTA) */
+  --hl: #ffd84a;
+  --hl-soft: #fff1a8;
+  --on-hl: #1d1b16;
+  --mark: #ffe066; /* text highlighter */
+
+  /* signals */
+  --red: #c4372c;
+  --on-red: #ffffff;
+  --green: #3a7348;
+  --on-green: #ffffff;
+  --focus: #1d1b16;
+
+  --shadow-c: #1d1b16;
+  --shadow: 4px 4px 0 var(--shadow-c);
+  --shadow-lg: 7px 7px 0 var(--shadow-c);
+
+  /* code blocks */
+  --code-bg: #2b2a25;
+  --code-ink: #efe9d6;
+  --code-dim: #a7a291;
+  --tk-k: #e8b34a;
+  --tk-t: #8fc79f;
+  --tk-s: #e0a583;
+  --tk-n: #ef9a86;
+  --tk-f: #f6efd8;
+  --tk-a: #b9b3a0;
+
+  /* calculator device */
+  --dev-body: #2d2c27;
+  --dev-edge: #1d1b16;
+  --dev-text: #f1ecda;
+  --lg-shift: #f2c744;
+  --lg-alpha: #ff8f7c;
+  --lcd-bg: #c8d4a6;
+  --lcd-ink: #1f2a15;
+  --lcd-dim: rgba(31, 42, 21, 0.2);
+  --lcd-line: rgba(31, 42, 21, 0.38);
+  --lcd-err: #6b1d14;
+  --k-num-bg: #efe9d4;
+  --k-num-ink: #1d1b16;
+  --k-fn-bg: #66624f;
+  --k-fn-ink: #f6f1de;
+  --k-op-bg: #cdc5aa;
+  --k-op-ink: #1d1b16;
+  --k-nav-bg: #4c493c;
+  --k-nav-ink: #f6f1de;
+  --k-shift-bg: #f2c744;
+  --k-shift-ink: #1d1b16;
+  --k-alpha-bg: #c4372c;
+  --k-alpha-ink: #ffffff;
+  --k-del-bg: #b4432f;
+  --k-del-ink: #ffffff;
+  --k-eq-bg: #3a7348;
+  --k-eq-ink: #ffffff;
+  --k-edge: #14130f;
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+
+  --paper: #1f1e1a;
+  --paper-2: #292823;
+  --paper-3: #26251f;
+  --dot: #38362e;
+
+  --ink: #ece7d6;
+  --ink-soft: #c2bcaa;
+  --ink-faint: #9d9885;
+  --line: #cfc8b3;
+  --line-soft: #4d4a3f;
+
+  --hl: #f0cc48;
+  --hl-soft: #4a4224;
+  --on-hl: #1d1b16;
+  --mark: #5c501d;
+
+  --red: #e0675a;
+  --on-red: #1d1b16;
+  --green: #7fb78b;
+  --on-green: #1d1b16;
+  --focus: #f0cc48;
+
+  --shadow-c: #0f0e0b;
+  --shadow: 4px 4px 0 var(--shadow-c);
+  --shadow-lg: 7px 7px 0 var(--shadow-c);
+
+  --code-bg: #171612;
+  --code-ink: #e8e2cf;
+  --code-dim: #9f9a88;
+
+  --dev-body: #38362f;
+  --dev-edge: #cfc8b3;
+  --dev-text: #f1ecda;
+  --lg-shift: #f0cc48;
+  --lg-alpha: #ff9a88;
+  --lcd-bg: #3b4637;
+  --lcd-ink: #d3e3b8;
+  --lcd-dim: rgba(211, 227, 184, 0.2);
+  --lcd-line: rgba(211, 227, 184, 0.4);
+  --lcd-err: #ffb4a6;
+  --k-num-bg: #dcd5bf;
+  --k-num-ink: #1d1b16;
+  --k-fn-bg: #5c5948;
+  --k-fn-ink: #f6f1de;
+  --k-op-bg: #b9b197;
+  --k-op-ink: #1d1b16;
+  --k-nav-bg: #48463a;
+  --k-nav-ink: #f6f1de;
+  --k-shift-bg: #f0cc48;
+  --k-shift-ink: #1d1b16;
+  --k-alpha-bg: #cf5a4d;
+  --k-alpha-ink: #ffffff;
+  --k-del-bg: #b4432f;
+  --k-del-ink: #ffffff;
+  --k-eq-bg: #3d7a4b;
+  --k-eq-ink: #ffffff;
+  --k-edge: #12110e;
+}
