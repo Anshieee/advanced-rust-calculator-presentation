@@ -1,0 +1,2 @@
+# advanced-rust-calculator-presentation
+The official presentation and documentation site for Advanced Rust Calculator — a fast, native scientific calculator built with Rust for Windows 11. Explore the architecture, read step-by-step installation guides, and test core scientific modes (COMP, CMPLX, EQN, MATRIX, TABLE, STAT) directly in your browser with full Light/Dark mode and bilingual AR/EN support.
